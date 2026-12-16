@@ -1,0 +1,80 @@
+{
+  "name": "Team storyboard template",
+  "note": "Conventions distilled from the team workbook. Contains layout and vocabulary only — no meeting content. Use this when no workbook is supplied with the transcript.",
+  "blank_template": "assets/storyboard-template.xlsx",
+  "regenerate_template": "python scripts/build_storyboard.py --template --out assets/storyboard-template.xlsx",
+  "sheet_name_pattern": "M-D 題目 (Cast／Owner)  |  e.g. '12-18 題目 (Together)', 'TBC - 題目'  |  <= 31 chars, '/' is not allowed in Excel sheet names (build_storyboard.py replaces it)",
+  "top_block": [
+    { "cell": "A1", "key": "format", "header": "Format", "write": "Format label + cast, e.g. 'Interview／One Person', 'Ranking／Forced Ranking Game（Together＋旁白）', 'Breakdown／Explainer（主持 B 問、主持 A 答）'" },
+    { "cell": "B1", "key": "overall_content_idea", "header": "Overall Content Idea", "write": "Concept, mechanic/rules, why viewers care, length. 2–5 short paragraphs separated by line breaks" },
+    { "cell": "C1", "key": "hook_visual", "header": "Hook Visual", "write": "What the camera sees in the first 3 seconds" },
+    { "cell": "D1", "key": "hook_spoken", "header": "Hook Spoken", "write": "Exact opening line(s), in 「」" },
+    { "cell": "E1", "key": "hook_text", "header": "Hook Text", "write": "On-screen title / text overlay" },
+    { "cell": "F1", "key": "status", "header": "Storyboard Ready?", "write": "One of the four status_enum values (dropdown in F2)" }
+  ],
+  "column_widths": { "A": 35.0, "B": 26.2, "C": 28.0, "D": 33.2, "E": 19.2, "F": 15.8 },
+  "row_layout": {
+    "row_1": "top block headers (bold 12pt, no fill)",
+    "row_2": "values; A2:F2 light purple fill #E4DFEC, F2 bold, dropdown + colour rules",
+    "row_3": "spacer (10pt)",
+    "row_4": "script table headers: Script | Script Audio Type | Visual Shot List | Details (bold 12pt)",
+    "row_5_plus": "one beat per row, in shooting / edit order",
+    "after_beats": "blank row, then 【…】 pre-shoot sections (title row + header row + rows)",
+    "freeze_panes": "A2",
+    "gridlines": "shown on sheet 1; sheet 2 決策與待確認 hides gridlines"
+  },
+  "status_enum": [
+    { "value": "Working", "meaning": "Direction agreed, but the storyboard still has structural gaps (missing beats, hooks, or facts)", "fill": "#E7E6E6", "font": "#3F3F3F" },
+    { "value": "Need Cast Input", "meaning": "Structure is usable, but it cannot be shot until cast/selection answers arrive (e.g. which 10 items make the list, which hosts appear)", "fill": "#FFEB9C", "font": "#9C5700" },
+    { "value": "Ready", "meaning": "Header + beats + pre-shoot list complete; a crew could shoot from it today", "fill": "#C6EFCE", "font": "#006100" },
+    { "value": "Video Done", "meaning": "Shot / published", "fill": "#DDEBF7", "font": "#1F4E79" }
+  ],
+  "audio_type_vocabulary": [
+    "A-roll",
+    "A-roll（兩人）",
+    "A-roll（主持 A＋主持 B）＋旁白",
+    "A-roll＋音效",
+    "旁白",
+    "Voice Over",
+    "B-roll",
+    "B-roll＋旁白",
+    "字幕卡",
+    "CTA"
+  ],
+  "script_column_style": {
+    "Script": "What is said or what happens. Use 旁白：「…」, 主持 A、B：「…」, （自然出現）…; keep lines speakable. One reason per listed item: 8 characters or fewer.",
+    "Script Audio Type": "Reuse audio_type_vocabulary exactly (mix of Chinese and English as listed).",
+    "Visual Shot List": "Framing, action, props, post-production overlays. Concrete, e.g. 產品由鏡頭外彈出；商標特寫＋「01」數字貼紙",
+    "Details": "Timing, editing notes, sticker/graphic instructions, warnings, rationale, e.g. 每款約 4–6 秒；原因一句講晒"
+  },
+  "pre_shoot_section_patterns": [
+    { "title": "【旁白讀出次序（拍攝前填）】", "headers": ["項目名（旁白讀）", "拍攝時記低：擺第幾位"] },
+    { "title": "【Cast 填（拍攝前）】", "headers": [], "rows": ["主持 A 下集題目：", "主持 B 下集題目："] },
+    { "title": "【…（拍攝前填）】", "headers": ["出場序", "項目名", "一句入選原因（8 字內）", "對應評選因子"], "note": "generic fill-in table for meeting-to-storyboard drafts; keep headers to 4 columns or fewer" }
+  ],
+  "fonts": { "family": "Arial", "top_header": 12, "table_header": 12, "body": 10, "section_title": 11 },
+  "fills": {
+    "summary_row": "#E4DFEC",
+    "section_title": "#D9D2E9",
+    "table_header": "#F3F0F9",
+    "border": "#D6D0E4",
+    "text": "#1F1B16"
+  },
+  "default_beat_skeleton": [
+    "Hook（開場 3 秒）",
+    "開場說明（規則／評選因子／disclaimer，只在需要時）",
+    "主體（逐項內容）",
+    "中段 retention（只在會上要求時，否則標 AI 建議）",
+    "結尾",
+    "CTA"
+  ],
+  "sheet_2_blocks": [
+    "01｜會上已拍板／共識",
+    "02｜未決問題（拍前要答）",
+    "03｜行動項",
+    "04｜其他點子（停車場，唔係今次條片）",
+    "05｜與現有 Storyboard 草稿差異（如有）",
+    "06｜轉錄用語修正（ASR）",
+    "07｜製作經驗／備註（唔一定入今次 storyboard）"
+  ]
+}

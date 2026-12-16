@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 十大必食街頭小食｜Storyboard Board</title>
+<style>
+:root{
+  --paper:#F5F1E8; --card:#FFFDF8; --ink:#1E1A15; --muted:#6E6457; --line:#E2D8C7;
+  --seal:#8E2F23; --gold:#A5823A; --indigo:#2C3857; --green:#2E6B4F; --amber:#9A6118;
+  --soft:#EFE8DA;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang HK","Microsoft JhengHei","Hiragino Sans CNS",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.6;font-size:15px;}
+.page{max-width:1180px;margin:0 auto;padding:36px 28px 64px;}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 10px;}
+header.top{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:28px;display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:end;}
+h1{font-size:38px;line-height:1.15;margin:0 0 12px;letter-spacing:.01em;font-weight:800;}
+.sub{color:var(--muted);font-size:13.5px;margin:0;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);
+  border-radius:999px;padding:4px 12px;font-size:12.5px;color:var(--ink);}
+.chip b{font-weight:700;}
+.badge{display:inline-block;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.02em;border:1px solid transparent;}
+.badge.ready{background:#E3F1E8;color:var(--green);border-color:#BBDCC6;}
+.badge.cast{background:#FBEED6;color:var(--amber);border-color:#EAD2A2;}
+.badge.working{background:#ECE9E2;color:#4B453B;border-color:#D6CFC2;}
+.badge.done{background:#E1EAF5;color:var(--indigo);border-color:#BFD0E6;}
+.readiness{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;}
+.readiness .top{display:flex;justify-content:space-between;align-items:baseline;}
+.readiness .score{font-size:30px;font-weight:800;letter-spacing:-.02em;}
+.readiness .label{font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;font-weight:700;}
+.bar{height:7px;border-radius:99px;background:var(--soft);margin:10px 0 10px;overflow:hidden;}
+.bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--seal),var(--gold));border-radius:99px;}
+.readiness ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);}
+.readiness li{margin:2px 0;}
+h2{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--seal);font-weight:800;margin:0 0 14px;display:flex;align-items:center;gap:10px;}
+h2::after{content:"";height:1px;background:var(--line);flex:1;}
+section{margin:34px 0 0;}
+.grid-hooks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+.hook{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;position:relative;}
+.hook .tag{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--gold);text-transform:uppercase;}
+.hook h3{margin:4px 0 10px;font-size:16px;}
+.hook .quote{font-size:15px;font-weight:600;border-left:3px solid var(--seal);padding-left:10px;margin:0 0 10px;}
+.kv{font-size:13px;color:var(--muted);margin:6px 0 0;}
+.kv b{color:var(--ink);font-weight:700;font-size:11.5px;letter-spacing:.06em;display:block;margin-bottom:1px;}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:26px;align-items:start;}
+.beat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;margin-bottom:12px;position:relative;}
+.beat .head{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;}
+.beat .num{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;flex:none;}
+.beat .audio{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--soft);color:#3E362B;border:1px solid var(--line);}
+.beat .flag{font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;background:#FBEDE9;color:var(--seal);border:1px solid #EBC7BE;}
+.beat .script{font-size:15.5px;font-weight:700;margin:0 0 10px;}
+.beat .row{display:grid;grid-template-columns:62px 1fr;gap:10px;font-size:13.5px;padding:5px 0;border-top:1px dashed var(--line);}
+.beat .row span.k{color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.08em;padding-top:2px;}
+.beat .row.ai{background:#FFF8EF;margin:4px -8px 0;padding:7px 8px 7px;border-radius:8px;border-top:1px solid #F0E2CB;}
+.side .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;}
+.side h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;}
+.side ol,.side ul{margin:0;padding-left:18px;}
+.side li{margin:0 0 9px;font-size:13.5px;}
+.side li b{display:block;font-weight:700;}
+.side li .meta{display:block;color:var(--muted);font-size:12px;margin-top:2px;}
+.q-item{border-left:3px solid var(--gold);padding:2px 0 2px 10px;margin-bottom:11px;font-size:13.5px;}
+.q-item b{display:block;}
+.q-item .meta{color:var(--muted);font-size:12px;margin-top:2px;}
+.diff{border-top:1px solid var(--line);padding-top:9px;margin-top:9px;font-size:13px;}
+.diff:first-child{border-top:0;padding-top:0;margin-top:0;}
+.diff .f{font-weight:800;font-size:12px;color:var(--seal);}
+.diff p{margin:3px 0;}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px;}
+th{background:var(--soft);text-align:left;font-size:12px;letter-spacing:.05em;padding:9px 12px;border-bottom:1px solid var(--line);}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+tr:last-child td{border-bottom:0;}
+.table-wrap{border-radius:12px;overflow:auto;}
+.pill{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:12px;}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+@media (max-width:900px){header.top{grid-template-columns:1fr}.layout{grid-template-columns:1fr}h1{font-size:30px}}
+@media print{
+  body{background:#fff;font-size:12px}
+  .page{max-width:none;padding:0}
+  .beat,.hook,.box,.readiness{break-inside:avoid;box-shadow:none}
+  h2{margin-top:18px}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <div>
+    <p class="eyebrow">Storyboard Board</p>
+    <h1>2026 十大必食街頭小食</h1>
+    <p class="sub">用《年度頒獎禮》包裝，公布 2026 十大必食街頭小食，排名不分先後。<br>評選因子：味道、價錢、回憶、街坊人氣（會上兩個版本：3 個 vs 4 個）。<br>每款小食由主持 A、B 一齊講一句入選原因（8 字內）。<br>長度：一條過約 6–8 分鐘（分上下集未定）。</p>
+    <div class="chips"><span class="chip"><b>拍攝日</b> 2026-12-18（五）</span><span class="chip"><b>會議</b> 2026-12-16 內容規劃會議（示範資料）</span><span class="badge cast">Storyboard Ready? Need Cast Input</span></div>
+  </div>
+  <div class="readiness">
+    <div class="top"><span class="label">拍前準備度</span><span class="score">60%</span></div>
+    <div class="bar"><i style="width:60%"></i></div>
+    <div style="font-size:12.5px;color:var(--muted)">方向清楚（頒獎禮包裝＋排名不分先後），但十強名單、評選因子講法、hook 定案未 lock。</div>
+    <ul><li>十強名單＋每款一句原因未 finalize（由 25 款收窄）</li><li>評選因子有 3 個 vs 4 個兩套講法</li><li>一條過定分上下集未定</li><li>3 個 hook 用邊個、邊個出鏡講未定</li></ul>
+  </div>
+</header>
+
+<section><h2>Hook 版本</h2><div class="grid-hooks"><article class="hook">
+  <div class="tag">Hook A｜司儀開場</div>
+  <p class="quote">「今年十大必食街頭小食，而家頒獎！」</p>
+  <div class="kv"><b>HOOK VISUAL</b>主持 A 拎住金咪，主持 B 拉開紅布</div>
+  <div class="kv"><b>HOOK TEXT</b>2026 十大必食街頭小食</div><div class="kv"><b>備註</b>標準版：正面對鏡＋字幕</div><div class="kv"><b>依據</b>00:06:12 主持 A</div>
+</article><article class="hook">
+  <div class="tag">Hook B｜街頭挑戰</div>
+  <p class="quote">「十款街頭小食，你估我哋食過幾多款？」</p>
+  <div class="kv"><b>HOOK VISUAL</b>第一人稱視角行入小食檔，鏡頭左右掃過</div>
+  <div class="kv"><b>HOOK TEXT</b>你食過幾多款？</div><div class="kv"><b>備註</b>實驗版：加入街景元素</div><div class="kv"><b>依據</b>00:08:45 主持 B</div>
+</article><article class="hook">
+  <div class="tag">Hook C｜神秘箱</div>
+  <p class="quote">「入面係今年十大之一，你估係咩？」</p>
+  <div class="kv"><b>HOOK VISUAL</b>主持 B 伸手入神秘箱，表情誇張</div>
+  <div class="kv"><b>HOOK TEXT</b>估下係咩？</div><div class="kv"><b>備註</b>實驗版：懸念式開場</div><div class="kv"><b>依據</b>00:10:20 內容負責人</div>
+</article></div></section>
+<section>
+  <h2>Storyboard 流程</h2>
+  <div class="layout">
+    <div><article class="beat">
+  <div class="head"><span class="num">01</span><span class="audio">A-roll（兩人）＋旁白</span></div>
+  <p class="script">旁白：「2026 十大必食街頭小食，而家頒獎！」<br>主持 A、B（由布幕後行出嚟）：「今集一次過公布十強！」</p>
+  <div class="row"><span class="k">畫面</span><div>布幕拉開，主持 A、B 由布幕後行出嚟；鏡頭快速掃過十個蓋住嘅小食牌</div></div>
+  <div class="row"><span class="k">備註</span><div>0–3 秒；Hook 三個版本見下面【Hook 版本】</div></div><div class="row"><span class="k">依據</span><div>00:06:12 主持 A</div></div>
+</article><article class="beat">
+  <div class="head"><span class="num">02</span><span class="audio">旁白＋字幕卡</span></div>
+  <p class="script">旁白：「排名不分先後，逐款公布。」<br>主持 B：「評選因子得幾個：味道、價錢、回憶。」</p>
+  <div class="row"><span class="k">畫面</span><div>字幕卡彈出「排名不分先後」；三個 factor icon 逐個亮起</div></div>
+  <div class="row"><span class="k">備註</span><div>3–8 秒；評選因子 3 個定 4 個未定，拍前 lock</div></div><div class="row"><span class="k">依據</span><div>00:14:30 主持 B</div></div>
+</article><article class="beat">
+  <div class="head"><span class="num">03</span><span class="audio">A-roll（主持 A＋主持 B）＋旁白</span><span class="flag">會上提案</span></div>
+  <p class="script">旁白：「第一款：咖喱魚蛋。」<br>主持 A、B（一句）：「街頭靈魂。」</p>
+  <div class="row"><span class="k">畫面</span><div>咖喱魚蛋特寫，醬汁淋上；主持 A、B 試食 reaction；「01」數字貼紙</div></div>
+  <div class="row"><span class="k">備註</span><div>每款約 4–6 秒；原因 8 字內；十款重複同一結構</div></div><div class="row"><span class="k">依據</span><div>00:21:05 內容負責人</div></div>
+</article><article class="beat">
+  <div class="head"><span class="num">04</span><span class="audio">A-roll（兩人）</span><span class="flag">AI 建議</span></div>
+  <p class="script">主持 A：「講到第六款，不如考下主持 B 估下係咩？」</p>
+  <div class="row"><span class="k">畫面</span><div>主持 B 蒙眼試食，主持 A 喺旁邊遞上；畫面右下角彈出「你估到未？」</div></div>
+  <div class="row"><span class="k">備註</span><div>中段 retention 位；會上冇明確要求，屬 AI 建議</div></div><div class="row"><span class="k">依據</span><div>00:33:40 主持 A</div></div>
+</article><article class="beat">
+  <div class="head"><span class="num">05</span><span class="audio">旁白＋B-roll</span></div>
+  <p class="script">旁白：「十款晒冷，截圖保存！」<br>主持 A、B：「你哋食過幾多款？」</p>
+  <div class="row"><span class="k">畫面</span><div>十款小食一字排開，鏡頭由左至右掃過；定格截圖位</div></div>
+  <div class="row"><span class="k">備註</span><div>結尾 5 秒；預留截圖位</div></div><div class="row"><span class="k">依據</span><div>00:41:18 主持 A</div></div>
+</article><article class="beat">
+  <div class="head"><span class="num">06</span><span class="audio">CTA</span></div>
+  <p class="script">主持 B：「你嘅第一位係邊款？留言話我哋知，記得 Follow！」</p>
+  <div class="row"><span class="k">畫面</span><div>主持 A、B 指向留言位置；Follow 按鈕動畫</div></div>
+  <div class="row"><span class="k">備註</span><div>最後 3 秒；問題要容易答</div></div><div class="row"><span class="k">依據</span><div>00:42:02 主持 B</div></div>
+</article></div>
+    <aside class="side"><div class="box"><h3>會上已拍板</h3><ol><li><b>包裝</b>用《年度頒獎禮》包裝公布十大必食街頭小食<span class="meta">00:12:40 主持 A</span></li><li><b>排名</b>排名不分先後，逐款公布（內容負責人更正咗主持 B 嘅倒數假設）<span class="meta">00:18:20 內容負責人</span></li><li><b>範圍</b>先做綜合性十大，唔分區<span class="meta">00:19:05 主持 A</span></li><li><b>每款原因</b>每款一句入選原因，8 字內<span class="meta">00:21:05 內容負責人</span></li><li><b>主持</b>主持 A、B 一齊出鏡、一致對外<span class="meta">00:24:10 主持 A</span></li><li><b>評選因子</b>開頭要講清評選因子（講 3 個定 4 個未定）<span class="meta">00:14:30 主持 B</span></li></ol></div><div class="box"><h3>未決問題（拍前要答）</h3><div class="q-item"><b>十強名單同每款一句原因由邊個 finalize？</b>冇名單就拍唔到主體<span class="meta">負責：內容負責人＋主持 A｜期限：2026-12-17｜00:28:30 主持 A</span></div><div class="q-item"><b>評選因子講 3 個定 4 個？</b>開場字幕卡要 lock<span class="meta">負責：主持 B｜期限：2026-12-17｜00:15:50 主持 B</span></div><div class="q-item"><b>一條過定分上下集？</b>影響 beat 數目同結尾<span class="meta">負責：主持 A｜期限：2026-12-17｜00:30:12 主持 A</span></div><div class="q-item"><b>3 個 hook 用邊個？邊個出鏡講？</b>Hook 未定案<span class="meta">負責：主持 A＋主持 B｜期限：2026-12-17｜00:11:30 主持 A</span></div></div><div class="box"><h3>行動項</h3><ul><li><b>由 25 款名單收窄到 10 款，每款寫一句 8 字內原因</b><span class="meta">負責：內容負責人＋主持 A｜期限：2026-12-17｜00:28:30 主持 A</span></li><li><b>準備十個小食牌道具同紅布幕</b><span class="meta">負責：製作｜期限：2026-12-17｜00:36:10 製作</span></li></ul></div><div class="box"><h3>與現有草稿差異</h3><div class="diff"><div class="f">F2 / Format</div><p><span class="pill">現有草稿</span> Ranking／Forced Ranking Game（主持即場排 1–10 位＋後悔位）</p><p><span class="pill">會上講法</span> 排名不分先後，逐款公布</p><p><span class="pill">建議</span> 改為 Awards Show 包裝；即場試食 reaction 可以保留，但唔好排名</p></div><div class="diff"><div class="f">開場</div><p><span class="pill">現有草稿</span> 直接入第一款</p><p><span class="pill">會上講法</span> 開頭要講清評選因子</p><p><span class="pill">建議</span> 加一個 3–8 秒開場說明 beat＋字幕卡</p></div><div class="diff"><div class="f">Hook</div><p><span class="pill">現有草稿</span> 只有一個 Hook</p><p><span class="pill">會上講法</span> 試 3 個 Hook</p><p><span class="pill">建議</span> 加【Hook 版本】表</p></div></div><div class="box"><h3>其他點子（停車場）</h3><ul><li><b>分區十大（港島／九龍／新界）</b>另外一條片<span class="meta">00:38:00 主持 B</span></li><li><b>觀眾投稿十大</b>下一季先諗<span class="meta">00:39:15 主持 A</span></li></ul></div></aside>
+  </div>
+</section>
+<section><h2>【十強名單＋一句原因（拍攝前填）】</h2><div class="table-wrap"><table><thead><tr><th>出場序</th><th>小食名</th><th>一句入選原因（8 字內）</th><th>對應評選因子</th></tr></thead><tbody><tr><td>第 1 款</td><td></td><td></td><td></td></tr><tr><td>第 2 款</td><td></td><td></td><td></td></tr><tr><td>第 3 款</td><td></td><td></td><td></td></tr><tr><td>第 4 款</td><td></td><td></td><td></td></tr><tr><td>第 5 款</td><td></td><td></td><td></td></tr></tbody></table></div></section>
+<section><h2>【會上提過但未確認（參考）】</h2><div class="table-wrap"><table><thead><tr><th>聽到嘅名</th><th>狀態</th><th>備註</th></tr></thead><tbody><tr><td>咖喱魚蛋</td><td>（待確認）</td><td>ASR 曾寫成「咖喱魚旦」</td></tr><tr><td>雞蛋仔</td><td>（待確認）</td><td>ASR 曾寫成「雞旦仔」</td></tr><tr><td>煎釀三寶</td><td>未確認</td><td>會上只係提過，未入名單</td></tr></tbody></table></div></section>
+<section><h2>轉錄用語修正</h2><div class="table-wrap"><table><thead><tr><th>聽錯／原文</th><th>正確寫法</th><th>備註</th></tr></thead><tbody><tr><td>十大必食街頭小炒</td><td><b>十大必食街頭小食</b></td><td>ASR 同音錯誤</td></tr><tr><td>咖喱魚旦</td><td><b>咖喱魚蛋</b></td><td></td></tr><tr><td>雞旦仔</td><td><b>雞蛋仔</b></td><td>（待確認）未確定入唔入十強</td></tr></tbody></table></div></section>
+<footer>
+  <span>AI 草稿｜示範用虛構內容，唔係真實會議記錄</span>
+  <span>由 meeting-to-storyboard 產生｜2026-12-18（五）</span>
+</footer>
+</div>
+</body>
+</html>
