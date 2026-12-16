@@ -35,6 +35,7 @@ references/
   storyboard-schema.md        workbook layout, field rules, status enum, audio-type vocabulary, readiness rubric
   extraction-playbook.md      seven-bucket extraction, speaker roles, ASR repair, beat archetypes, anti-patterns
   worked-example.md           demo walkthrough: what was hard, judgements to copy
+  standalone-prompt.md        how to run the workflow with any chat LLM + the Python scripts (no WorkBuddy)
 assets/
   storyboard-template.xlsx      blank template (header block, 8 empty beat rows, F2 dropdown + colour rules)
   template-profile.json         template conventions in machine-readable form
@@ -87,6 +88,14 @@ python "$SKILL/scripts/render_board.py" "_source/storyboard_spec.json" --out "03
 # regenerate the blank template any time
 python "$SKILL/scripts/build_storyboard.py" --template --out "$SKILL/assets/storyboard-template.xlsx"
 ```
+
+## Using it without WorkBuddy
+
+You do **not** need WorkBuddy to benefit from this repo:
+
+- **Just want the template?** Open `assets/storyboard-template.xlsx` in Excel / WPS / Google Sheets — it is a blank, ready-to-fill storyboard in the team layout (header block, beat rows, status dropdown + colours).
+- **Want the full workflow?** The extraction is a written method, not code: paste `SKILL.md`, `references/extraction-playbook.md`, `references/storyboard-schema.md`, `assets/template-profile.json` and your transcript into **any chat LLM** (ChatGPT, Claude, Gemini, …) and ask for a `storyboard_spec.json`; then run the plain Python scripts to produce the xlsx and HTML board. Step-by-step instructions and a copy-paste prompt are in [`references/standalone-prompt.md`](references/standalone-prompt.md).
+- **Using another agent that supports Agent Skills?** Copy the repo into that tool's skills folder (e.g. `~/.claude/skills/meeting-to-storyboard`) and adjust the `SKILL` path inside `SKILL.md` to match. The scripts themselves are tool-agnostic (Python 3.9+ and `openpyxl` only).
 
 ## Demo — 2026 十大必食街頭小食 (fictional)
 
